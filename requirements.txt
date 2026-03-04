@@ -1,0 +1,17 @@
+pandas==2.2.2
+numpy==2.0.1
+requests==2.32.2
+urllib3
+gspread==6.1.2
+uuid
+SQLAlchemy==2.0.30
+psycopg2-binary==2.9.9
+openpyxl
+python-dotenv==1.0.1
+typing==3.7.4.3
+google-api-python-client==2.130.0
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.0
+google-cloud-secret-manager==2.16.0
+lxml==5.2.2
+tenacity==9.0.0

@@ -1,0 +1,41 @@
+steps:
+  # 1. Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: 
+      - 'build'
+      - '-t'
+      - 'europe-west2-docker.pkg.dev/$PROJECT_ID/pm-docker-repo/puig-mapping:$COMMIT_SHA'
+      - '.'
+
+  # 2. Push the Docker image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: 
+      - 'push'
+      - 'europe-west2-docker.pkg.dev/$PROJECT_ID/pm-docker-repo/puig-mapping:$COMMIT_SHA'
+
+  # 3. Deploy the Cloud Run Job
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'jobs'
+      - 'deploy'
+      - 'puig-mapping'
+      - '--image'
+      - 'europe-west2-docker.pkg.dev/$PROJECT_ID/pm-docker-repo/puig-mapping:$COMMIT_SHA'
+      - '--region'
+      - 'europe-west2'
+      - '--task-timeout'
+      - '1h'
+      - '--memory'
+      - '1Gi'
+      - '--cpu'
+      - '1'
+      - '--set-env-vars'
+      - '^;^GCP_PROJECT_ID=$PROJECT_ID;PROJECT_LOGGER=puig-cloud-run'
+
+images:
+  - 'europe-west2-docker.pkg.dev/$PROJECT_ID/pm-docker-repo/puig-mapping:$COMMIT_SHA'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
